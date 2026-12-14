@@ -30,6 +30,12 @@ PLUGINS = [
     ("filigree", "Filigree", "Resonant ambience",
      "Stereo ambience from struck and resonating bodies: springs and plates, bells, bowls, chimes and cymbals, "
      "and a shimmer that blooms the harder you play."),
+    ("moire", "Moiré", "Stereo flanger",
+     "A flanger after the Alesis Midiverb II's flange programs: two triangle sweeps at different rates, down to a true zero. "
+     "Adds sweeps triggered by your pick or driven by your dynamics, regeneration, through-zero, manual and width."),
+    ("nacre", "Nacre", "Stereo chorus",
+     "A chorus after the Alesis Midiverb II's chorus programs: one slow sine per side at its own delay. "
+     "Adds a six-voice ensemble, random drift, tone, low cut, width and a vibrato mode."),
 ]
 
 PLATFORMS = [  # (asset platform, label, note)
@@ -80,7 +86,7 @@ def main(src, out):
     os.makedirs(out, exist_ok=True)
     faces = build_deploy(latest, out)
 
-    windows_note = {"mirabilis", "filigree"}  # one Windows build serves desktop hosts and MOD Desktop
+    windows_note = {"mirabilis", "filigree", "moire", "nacre"}  # one Windows build serves desktop hosts and MOD Desktop
     cards = []
     for slug, name, kind, blurb, ver, r, files, older_rel in latest:
         rows = []
@@ -218,6 +224,8 @@ h2 { font: 500 28px/1.1 Fraunces, Georgia, serif; margin:0; }
 .ver { font-weight:600; color:var(--muted); }
 .kind { font-weight:600; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6e3d8f; margin-top:2px; }
 #filigree .kind { color:#1e6b66; }
+#moire .kind { color:#2b4c9b; }
+#nacre .kind { color:#9c3d62; }
 .blurb { color: var(--muted); margin: 10px 0 14px; }
 table { width:100%; border-collapse: collapse; }
 th, td { text-align:left; padding: 6px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
