@@ -23,20 +23,21 @@ import sys
 import tarfile
 import urllib.request
 
-PLUGINS = [
+# Listed by name on the page and in the installer, whatever the order here.
+PLUGINS = sorted([
     ("mirabilis", "Mirabilis", "Bloom reverb",
-     "A reverb that swells into a slow bloom before it decays, after the Alesis Midiverb II's Bloom programs. "
-     "Long sizes, damping, chorusing, low cut, stereo width and an infinite freeze."),
+     "A reverb that swells into a slow bloom before it decays. "
+     "Long sizes, damping, chorusing, low cut, stereo width, an early onset and an infinite freeze."),
     ("filigree", "Filigree", "Resonant ambience",
      "Stereo ambience from struck and resonating bodies: springs and plates, bells, bowls, chimes and cymbals, "
      "and a shimmer that blooms the harder you play."),
     ("moire", "Moiré", "Stereo flanger",
-     "A flanger after the Alesis Midiverb II's flange programs: two triangle sweeps at different rates, down to a true zero. "
-     "Adds sweeps triggered by your pick or driven by your dynamics, regeneration, through-zero, manual and width."),
+     "A flanger with two triangle sweeps at different rates, down to a true zero. "
+     "Sweeps triggered by your pick or driven by your dynamics, regeneration, through-zero, manual and width."),
     ("nacre", "Nacre", "Stereo chorus",
-     "A chorus after the Alesis Midiverb II's chorus programs: one slow sine per side at its own delay. "
-     "Adds a six-voice ensemble, random drift, tone, low cut, width and a vibrato mode."),
-]
+     "A lush chorus with one slow sine per side at its own long delay. "
+     "A six-voice ensemble, random drift, tone, low cut, width and a vibrato mode."),
+], key=lambda p: p[1].casefold())
 
 # Only the MOD units are published: Mark's decision (2026-12-14). The plugin
 # repositories build every other platform too, but keep those in private
