@@ -38,15 +38,14 @@ PLUGINS = [
      "Adds a six-voice ensemble, random drift, tone, low cut, width and a vibrato mode."),
 ]
 
+# Only the MOD units are published: Mark's decision (2026-12-14). The plugin
+# repositories build every other platform too, but keep those in private
+# releases and never send them here. This list is also a filter: an asset for
+# any other platform would not be shown even if a release carried one.
 PLATFORMS = [  # (asset platform, label, note)
     ("moddwarf", "MOD Dwarf", ""),
     ("modduox", "MOD Duo X", ""),
     ("modduo", "MOD Duo", ""),
-    ("mod-desktop-windows-x86_64", "MOD Desktop, Windows", ""),
-    ("mod-desktop-linux-x86_64", "MOD Desktop, Linux", ""),
-    ("windows-x86_64", "Windows x86_64", "desktop hosts"),
-    ("linux-x86_64", "Linux x86_64", "desktop hosts"),
-    ("zynthian-linux-arm64", "Zynthian / Linux ARM64", ""),
 ]
 
 MOD_UNITS = ["moddwarf", "modduox", "modduo"]  # also the order tried for the face screenshot
@@ -86,15 +85,12 @@ def main(src, out):
     os.makedirs(out, exist_ok=True)
     faces = build_deploy(latest, out)
 
-    windows_note = {"mirabilis", "filigree", "moire", "nacre"}  # one Windows build serves desktop hosts and MOD Desktop
     cards = []
     for slug, name, kind, blurb, ver, r, files, older_rel in latest:
         rows = []
         for plat, label, note in PLATFORMS:
             if plat not in files:
                 continue
-            if plat == "windows-x86_64" and slug in windows_note:
-                note = "desktop hosts and MOD Desktop"
             f = files[plat]
             links = " ".join(
                 f'<a href="{html.escape(f[e]["browser_download_url"])}">.{e}</a> <span class="sz">{size(f[e]["size"])}</span>'
@@ -246,7 +242,7 @@ code { font: 13px/1.4 ui-monospace, Consolas, monospace; background: #faf6ee; bo
 <body>
 <main>
 <h1>LV2 plugins</h1>
-<p class="lede">Builds for MOD devices, MOD Desktop, Zynthian and desktop LV2 hosts.
+<p class="lede">Builds for MOD devices: Dwarf, Duo X and Duo.
 Every archive holds one plugin folder (<code>Name.lv2</code>): extract it, then copy that folder.</p>
 <p class="lede"><a href="deploy/">Install on a MOD unit straight from the browser</a>: connect it over USB, pick a plugin, and it is ready to use, no reboot.</p>
 <div class="grid">
@@ -262,12 +258,6 @@ download the archive for your unit and extract it. With the unit connected over 
 <code>scp -O -r Name.lv2 root@192.168.51.1:/root/.lv2/</code><br>
 Remove an older copy first (<code>ssh root@192.168.51.1 rm -rf /root/.lv2/Name.lv2</code>) so no stale files remain.
 The <code>-O</code> matters: the unit's SSH server does not speak the SFTP protocol newer scp uses by default.</dd>
-<dt>MOD Desktop</dt>
-<dd>Copy the folder into <code>Documents/MOD Desktop/lv2/</code> and restart MOD Desktop.</dd>
-<dt>Zynthian / Linux ARM64</dt>
-<dd>Copy the folder into <code>~/.lv2/</code> on the device.</dd>
-<dt>Linux and Windows desktop hosts</dt>
-<dd>Copy the folder into <code>~/.lv2/</code> (Linux) or <code>%APPDATA%\\LV2\\</code> (Windows), then rescan plugins in your host.</dd>
 </dl>
 </section>
 </main>

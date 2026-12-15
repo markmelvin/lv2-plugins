@@ -1,7 +1,6 @@
 # LV2 plugins: downloads
 
-Builds of Mirabilis, Filigree, Moiré and Nacre for MOD devices (Dwarf, Duo, Duo X),
-MOD Desktop, Zynthian and desktop LV2 hosts.
+Builds of Mirabilis, Filigree, Moiré and Nacre for MOD devices: Dwarf, Duo and Duo X.
 
 **Download page: https://markmelvin.github.io/lv2-plugins/** · or browse the
 [releases](https://github.com/markmelvin/lv2-plugins/releases) directly.
@@ -9,23 +8,18 @@ MOD Desktop, Zynthian and desktop LV2 hosts.
 **Install on a MOD unit from the browser: https://markmelvin.github.io/lv2-plugins/deploy/**
 (Chrome or Edge 142+, unit connected over USB, no reboot needed).
 
-Each archive holds one plugin folder (`Name.lv2`). Extract it and copy that folder:
-
-| Where | Copy the folder into |
-|---|---|
-| MOD Dwarf / Duo / Duo X | `/root/.lv2/` on the unit, e.g. `scp -O -r Name.lv2 root@192.168.51.1:/root/.lv2/` (password `mod`), then reboot the unit |
-| MOD Desktop | `Documents/MOD Desktop/lv2/` |
-| Zynthian / Linux | `~/.lv2/` |
-| Windows hosts | `%APPDATA%\LV2\` |
-
-The `.tar.gz` archives (all but Windows) have the same layout; it is the format the
-MOD units' own installer uses.
+Each archive holds one plugin folder (`Name.lv2`). To install by hand, extract it and copy
+that folder to `/root/.lv2/` on the unit, e.g.
+`scp -O -r Name.lv2 root@192.168.51.1:/root/.lv2/` (password `mod`), then reboot the unit.
+The `.tar.gz` is the format the MOD units' own installer uses; the `.zip` has the same layout.
 
 ## How this repository is fed
 
-It holds binaries only. Each plugin's private repository builds every platform in
-GitHub Actions and, when a `v<version>` tag is pushed there, creates a release here
-tagged `<plugin>-v<version>`. That release event rebuilds the page
+It holds binaries only, and only the MOD units' (Dwarf, Duo X, Duo). Each plugin's private
+repository builds every platform in GitHub Actions and, when a `v<version>` tag is pushed
+there, keeps all of them in a private release of its own and creates a release here, tagged
+`<plugin>-v<version>`, with the six MOD archives alone. Other platforms are never
+published. That release event rebuilds the page
 (`.github/workflows/site.yml` → `tools/build_site.py`). A release event runs on its
 tag, which the Pages environment won't deploy from, so it re-runs the workflow on
 `main` rather than deploying itself.
