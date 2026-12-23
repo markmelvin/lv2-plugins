@@ -1,6 +1,6 @@
 # LV2 plugins: downloads
 
-Builds of Mirabilis, Filigree, Moiré and Nacre for MOD devices: Dwarf, Duo and Duo X.
+Builds of Mirabilis, Filigree, Moiré, Nacre and Opaline for MOD devices: Dwarf, Duo and Duo X.
 
 **Download page: https://markmelvin.github.io/lv2-plugins/** · or browse the
 [releases](https://github.com/markmelvin/lv2-plugins/releases) directly.

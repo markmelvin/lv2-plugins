@@ -37,6 +37,9 @@ PLUGINS = sorted([
     ("nacre", "Nacre", "Stereo chorus",
      "A lush chorus with one slow sine per side at its own long delay. "
      "A six-voice ensemble, random drift, tone, low cut, width and a vibrato mode."),
+    ("opaline", "Opaline", "Photocell vibe",
+     "The throbbing late-60s vibe: a lamp sweeping four light-sensitive phase cells, chorus to vibrato. "
+     "An ageable bulb, a slow/fast switch that ramps, touch, up to eight cells with feedback, two-lamp stereo and drive."),
 ], key=lambda p: p[1].casefold())
 
 # Only the MOD units are published: Mark's decision (2026-12-14). The plugin
@@ -222,6 +225,7 @@ h2 { font: 500 28px/1.1 Fraunces, Georgia, serif; margin:0; }
 .kind { font-weight:600; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6e3d8f; margin-top:2px; }
 #filigree .kind { color:#1e6b66; }
 #moire .kind { color:#2b4c9b; }
+#opaline .kind { color:#9b6414; }
 #nacre .kind { color:#9c3d62; }
 .blurb { color: var(--muted); margin: 10px 0 14px; }
 table { width:100%; border-collapse: collapse; }
