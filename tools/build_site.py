@@ -266,6 +266,7 @@ The <code>-O</code> matters: the unit's SSH server does not speak the SFTP proto
 </dl>
 </section>
 </main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a910674e9e04171a4a3feb56d164a02"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 """
