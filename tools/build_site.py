@@ -212,6 +212,8 @@ body { margin:0; background:var(--ground); color:var(--ink); font:15px/1.55 "IBM
 main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
 h1 { font: 500 40px/1.1 Fraunces, Georgia, serif; margin: 0 0 8px; }
 .lede { color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+.support { display:inline-block; margin: 0 0 32px; padding: 10px 16px; background: var(--face); border:1px solid var(--line); border-radius: 8px; }
+.support a { white-space: nowrap; margin-left: 4px; }
 .grid { display:grid; grid-template-columns: 1fr; gap: 22px; }
 .card { background: var(--face); border:1px solid var(--line); border-radius: 8px; padding: 22px 26px; }
 .card.has-face { display:grid; grid-template-columns: 196px 1fr; gap: 30px; align-items: start; }
@@ -250,6 +252,7 @@ code { font: 13px/1.4 ui-monospace, Consolas, monospace; background: #faf6ee; bo
 <p class="lede">Builds for MOD devices: Dwarf, Duo X and Duo.
 Every archive holds one plugin folder (<code>Name.lv2</code>): extract it, then copy that folder.</p>
 <p class="lede"><a href="deploy/">Install on a MOD unit straight from the browser</a>: connect it over USB, pick a plugin, and it is ready to use, no reboot.</p>
+<p class="support">If you find these plugins useful, please support my work. <a href="https://buymeacoffee.com/markmelvin" target="_blank" rel="noopener">☕ Buy me a coffee</a></p>
 <div class="grid">
 @CARDS@
 </div>
